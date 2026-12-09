@@ -1,7 +1,28 @@
 {
   "$schema": "https://raw.githubusercontent.com/microsoft/AL-Go-Actions/v10.1/.Modules/settings.schema.json",
-  "country": "us",
-  "appFolders": [],
-  "testFolders": [],
-  "bcptTestFolders": []
+  "country": "ca",
+  "appFolders": [
+    "Contoso Customizations",
+    "Contoso Carrier Integration"
+  ],
+  "testFolders": [
+    "Contoso Customizations.Test",
+    "Contoso Carrier Integration.Test"
+  ],
+  "bcptTestFolders": [],
+  "enableCodeCop": true,
+  "enableUICop": true,
+  "enablePerTenantExtensionCop": true,
+  "enableCodeAnalyzersOnTestApps": true,
+  "rulesetFile": "bsc.ruleset.json",
+  "failOn": "newWarning",
+  "customCodeCops": [
+    ".alcops/ALCops.ApplicationCop.dll",
+    ".alcops/ALCops.DocumentationCop.dll",
+    ".alcops/ALCops.FormattingCop.dll",
+    ".alcops/ALCops.LinterCop.dll",
+    ".alcops/ALCops.PlatformCop.dll",
+    ".alcops/ALCops.TestAutomationCop.dll",
+    ".alcops/ALCops.Common.dll"
+  ]
 }

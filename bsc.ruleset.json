@@ -1,0 +1,6 @@
+{
+  "name": "BSC Ruleset",
+  "description": "Blue Sky Consulting shared ruleset for CodeCop, UICop, PerTenantExtensionCop and ALCops. Every change to a rule's severity needs a justification and the tech lead's approval.",
+  "includedRuleSets": [],
+  "rules": []
+}
