@@ -15,7 +15,6 @@ codeunit 76507 "BSC Integration Log Mgt."
     /// <param name="ResponseBody">The response body.</param>
     procedure InsertLogEntry(var IntegrationLogEntry: Record "BSC Integration Log Entry"; RequestBody: Text; ResponseBody: Text)
     begin
-        IntegrationLogEntry."Entry No." := 0;
         IntegrationLogEntry.SetRequestText(this.MaskSensitiveValues(RequestBody));
         IntegrationLogEntry.SetResponseText(this.MaskSensitiveValues(ResponseBody));
         IntegrationLogEntry.Insert(true);

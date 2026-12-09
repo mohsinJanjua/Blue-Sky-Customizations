@@ -43,8 +43,8 @@ codeunit 76504 "BSC Carrier Booking"
         if not CarrierBookingJson.ReadBookingResponse(ResponseText, BookingReference, TrackingNo) then
             Error(this.InvalidResponseErr, FreightEntry."Entry No.");
 
-        FreightEntry."BSC Carrier Reference" := BookingReference;
-        FreightEntry."BSC Tracking No." := TrackingNo;
+        FreightEntry.Validate("BSC Carrier Reference", BookingReference);
+        FreightEntry.Validate("BSC Tracking No.", TrackingNo);
         FreightEntry.Modify(true);
         exit(true);
     end;

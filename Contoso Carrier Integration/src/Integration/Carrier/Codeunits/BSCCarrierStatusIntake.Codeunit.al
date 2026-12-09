@@ -22,9 +22,9 @@ codeunit 76511 "BSC Carrier Status Intake"
             exit(false);
         end;
 
-        CarrierStatusStaging."Processing Status" := CarrierStatusStaging."Processing Status"::Received;
-        CarrierStatusStaging."Error Message" := '';
-        CarrierStatusStaging."Freight Entry No." := 0;
+        CarrierStatusStaging.Validate("Processing Status", CarrierStatusStaging."Processing Status"::Received);
+        CarrierStatusStaging.Validate("Error Message", '');
+        CarrierStatusStaging.Validate("Freight Entry No.", 0);
         exit(true);
     end;
 }

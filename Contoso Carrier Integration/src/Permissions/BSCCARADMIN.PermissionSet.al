@@ -6,7 +6,7 @@ using BSC.Contoso.Integration.Logging;
 permissionset 76502 "BSC CAR - ADMIN"
 {
     Assignable = true;
-    Caption = 'Contoso Carrier - Admin';
+    Caption = 'Contoso Carrier - Admin', MaxLength = 30;
     IncludedPermissionSets = "BSC CAR - USER";
 
     Permissions =

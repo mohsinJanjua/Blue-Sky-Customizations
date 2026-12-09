@@ -104,11 +104,11 @@ codeunit 76501 "BSC Carrier Http"
     local procedure InitLogTemplate(var LogTemplate: Record "BSC Integration Log Entry"; Method: Enum "Http Method"; Url: Text)
     begin
         LogTemplate.Init();
-        LogTemplate.Direction := LogTemplate.Direction::Outbound;
-        LogTemplate.Method := CopyStr(Format(Method), 1, MaxStrLen(LogTemplate.Method));
-        LogTemplate.URL := CopyStr(Url, 1, MaxStrLen(LogTemplate.URL));
+        LogTemplate.Validate(Direction, LogTemplate.Direction::Outbound);
+        LogTemplate.Validate(Method, CopyStr(Format(Method), 1, MaxStrLen(LogTemplate.Method)));
+        LogTemplate.Validate(URL, CopyStr(Url, 1, MaxStrLen(LogTemplate.URL)));
         // Shared by every attempt of this call.
-        LogTemplate."Correlation ID" := CreateGuid();
+        LogTemplate.Validate("Correlation ID", CreateGuid());
     end;
 
     local procedure LogAttempt(LogTemplate: Record "BSC Integration Log Entry"; var HttpResponseMessage: Codeunit "Http Response Message"; Attempt: Integer; RequestText: Text; ResponseText: Text)
@@ -117,11 +117,11 @@ codeunit 76501 "BSC Carrier Http"
         IntegrationLogMgt: Codeunit "BSC Integration Log Mgt.";
     begin
         IntegrationLogEntry := LogTemplate;
-        IntegrationLogEntry."HTTP Status Code" := HttpResponseMessage.GetHttpStatusCode();
-        IntegrationLogEntry.Success := HttpResponseMessage.GetIsSuccessStatusCode();
-        IntegrationLogEntry."Retry Count" := Attempt;
+        IntegrationLogEntry.Validate("HTTP Status Code", HttpResponseMessage.GetHttpStatusCode());
+        IntegrationLogEntry.Validate(Success, HttpResponseMessage.GetIsSuccessStatusCode());
+        IntegrationLogEntry.Validate("Retry Count", Attempt);
         if not IntegrationLogEntry.Success then
-            IntegrationLogEntry."Error Message" := CopyStr(HttpResponseMessage.GetException().Message, 1, MaxStrLen(IntegrationLogEntry."Error Message"));
+            IntegrationLogEntry.Validate("Error Message", CopyStr(HttpResponseMessage.GetException().Message, 1, MaxStrLen(IntegrationLogEntry."Error Message")));
         IntegrationLogMgt.InsertLogEntry(IntegrationLogEntry, RequestText, ResponseText);
     end;
 }

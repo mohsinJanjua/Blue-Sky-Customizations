@@ -161,13 +161,11 @@ codeunit 77500 "BSC Carrier Booking Tests"
     local procedure CreateFreightEntry(var FreightEntry: Record "BSC Freight Entry")
     begin
         FreightEntry.Init();
-        FreightEntry."Shipment No." := 'SHIP-TEST-1';
-        FreightEntry."Order No." := 'SO-TEST-1';
-        FreightEntry."Customer No." := 'CUST-TEST-1';
-        FreightEntry."Freight Zone" := FreightEntry."Freight Zone"::EU;
-        FreightEntry."Posting Date" := WorkDate();
-        FreightEntry.Quantity := 25;
-        FreightEntry."No. of Pallets" := 3;
+        FreightEntry.Validate("Order No.", 'SO-TEST-1');
+        FreightEntry.Validate("Freight Zone", FreightEntry."Freight Zone"::EU);
+        FreightEntry.Validate("Posting Date", WorkDate());
+        FreightEntry.Validate(Quantity, 25);
+        FreightEntry.Validate("No. of Pallets", 3);
         FreightEntry.Insert(true);
     end;
 }

@@ -8,7 +8,7 @@ using BSC.Contoso.Integration.Upgrade;
 permissionset 76500 "BSC CAR - OBJ"
 {
     Assignable = false;
-    Caption = 'Contoso Carrier - Objects';
+    Caption = 'Contoso Carrier - Objects', MaxLength = 30;
 
     Permissions =
         table "BSC Carrier Setup" = X,

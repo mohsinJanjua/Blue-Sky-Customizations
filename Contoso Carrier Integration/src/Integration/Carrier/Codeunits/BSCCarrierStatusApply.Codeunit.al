@@ -29,16 +29,16 @@ codeunit 76506 "BSC Carrier Status Apply"
 
         // An older update arriving late must not overwrite a newer status.
         if CarrierStatusStaging."Status Date-Time" >= FreightEntry."BSC Carrier Status Date-Time" then begin
-            FreightEntry."BSC Carrier Status" := CarrierStatusStaging."Carrier Status";
-            FreightEntry."BSC Carrier Status Date-Time" := CarrierStatusStaging."Status Date-Time";
+            FreightEntry.Validate("BSC Carrier Status", CarrierStatusStaging."Carrier Status");
+            FreightEntry.Validate("BSC Carrier Status Date-Time", CarrierStatusStaging."Status Date-Time");
             if CarrierStatusStaging."Tracking No." <> '' then
-                FreightEntry."BSC Tracking No." := CarrierStatusStaging."Tracking No.";
+                FreightEntry.Validate("BSC Tracking No.", CarrierStatusStaging."Tracking No.");
             FreightEntry.Modify(true);
         end;
 
-        CarrierStatusStaging."Processing Status" := CarrierStatusStaging."Processing Status"::Processed;
-        CarrierStatusStaging."Freight Entry No." := FreightEntry."Entry No.";
-        CarrierStatusStaging."Error Message" := '';
+        CarrierStatusStaging.Validate("Processing Status", CarrierStatusStaging."Processing Status"::Processed);
+        CarrierStatusStaging.Validate("Freight Entry No.", FreightEntry."Entry No.");
+        CarrierStatusStaging.Validate("Error Message", '');
         CarrierStatusStaging.Modify(true);
     end;
 }

@@ -63,8 +63,8 @@ codeunit 77502 "BSC Carrier Status Tests"
         LibraryLowerPermissions.SetO365Basic();
         LibraryLowerPermissions.AddPermissionSet('BSC CAR - API');
         ResentStaging.Init();
-        ResentStaging."External ID" := CarrierStatusStaging."External ID";
-        ResentStaging."Carrier Reference" := CarrierStatusStaging."Carrier Reference";
+        ResentStaging.Validate("External ID", CarrierStatusStaging."External ID");
+        ResentStaging.Validate("Carrier Reference", CarrierStatusStaging."Carrier Reference");
 
         // [THEN] Nothing new is inserted, and the existing row is returned
         Assert.IsFalse(CarrierStatusIntake.PrepareInsert(ResentStaging), 'A resent update must not be inserted');
@@ -119,12 +119,10 @@ codeunit 77502 "BSC Carrier Status Tests"
     begin
         CarrierReference := CopyStr(Any.AlphanumericText(20), 1, MaxStrLen(CarrierReference));
         FreightEntry.Init();
-        FreightEntry."Shipment No." := 'SHIP-TEST-2';
-        FreightEntry."Customer No." := 'CUST-TEST-2';
-        FreightEntry."Freight Zone" := FreightEntry."Freight Zone"::EU;
-        FreightEntry."Posting Date" := WorkDate();
-        FreightEntry."No. of Pallets" := 1;
-        FreightEntry."BSC Carrier Reference" := CarrierReference;
+        FreightEntry.Validate("Freight Zone", FreightEntry."Freight Zone"::EU);
+        FreightEntry.Validate("Posting Date", WorkDate());
+        FreightEntry.Validate("No. of Pallets", 1);
+        FreightEntry.Validate("BSC Carrier Reference", CarrierReference);
         FreightEntry.Insert(true);
     end;
 
@@ -133,11 +131,11 @@ codeunit 77502 "BSC Carrier Status Tests"
         CarrierStatusIntake: Codeunit "BSC Carrier Status Intake";
     begin
         CarrierStatusStaging.Init();
-        CarrierStatusStaging."External ID" := CopyStr(Any.AlphanumericText(30), 1, MaxStrLen(CarrierStatusStaging."External ID"));
-        CarrierStatusStaging."Carrier Reference" := CarrierReference;
-        CarrierStatusStaging."Tracking No." := CopyStr(Any.AlphanumericText(20), 1, MaxStrLen(CarrierStatusStaging."Tracking No."));
-        CarrierStatusStaging."Carrier Status" := CarrierStatus;
-        CarrierStatusStaging."Status Date-Time" := CurrentDateTime();
+        CarrierStatusStaging.Validate("External ID", CopyStr(Any.AlphanumericText(30), 1, MaxStrLen(CarrierStatusStaging."External ID")));
+        CarrierStatusStaging.Validate("Carrier Reference", CarrierReference);
+        CarrierStatusStaging.Validate("Tracking No.", CopyStr(Any.AlphanumericText(20), 1, MaxStrLen(CarrierStatusStaging."Tracking No.")));
+        CarrierStatusStaging.Validate("Carrier Status", CarrierStatus);
+        CarrierStatusStaging.Validate("Status Date-Time", CurrentDateTime());
         if CarrierStatusIntake.PrepareInsert(CarrierStatusStaging) then
             CarrierStatusStaging.Insert(true);
     end;

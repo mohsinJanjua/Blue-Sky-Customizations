@@ -7,7 +7,7 @@ using BSC.Contoso.Upgrade;
 permissionset 75000 "BSC FRT - OBJ"
 {
     Assignable = false;
-    Caption = 'Contoso Freight - Objects';
+    Caption = 'Contoso Freight - Objects', MaxLength = 30;
 
     Permissions =
         table "BSC Freight Setup" = X,

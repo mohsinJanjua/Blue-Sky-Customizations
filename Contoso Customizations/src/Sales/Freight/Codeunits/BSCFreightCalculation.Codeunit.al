@@ -47,15 +47,15 @@ codeunit 75000 "BSC Freight Calculation"
         this.CheckUnitsPerPallet(FreightSetup);
 
         FreightEntry.Init();
-        FreightEntry."Shipment No." := SalesShipmentNo;
-        FreightEntry."Order No." := SalesShipmentHeader."Order No.";
-        FreightEntry."Customer No." := SalesShipmentHeader."Sell-to Customer No.";
-        FreightEntry."Freight Zone" := FreightZone;
-        FreightEntry."Posting Date" := SalesShipmentHeader."Posting Date";
-        FreightEntry.Quantity := ShippedQuantity;
-        FreightEntry."No. of Pallets" := this.CalculateNoOfPallets(ShippedQuantity, FreightSetup."Units per Pallet");
-        FreightEntry."Rate per Pallet (LCY)" := FreightSetup."Rate per Pallet (LCY)";
-        FreightEntry."Amount (LCY)" := FreightEntry."No. of Pallets" * FreightSetup."Rate per Pallet (LCY)";
+        FreightEntry.Validate("Shipment No.", SalesShipmentNo);
+        FreightEntry.Validate("Order No.", SalesShipmentHeader."Order No.");
+        FreightEntry.Validate("Customer No.", SalesShipmentHeader."Sell-to Customer No.");
+        FreightEntry.Validate("Freight Zone", FreightZone);
+        FreightEntry.Validate("Posting Date", SalesShipmentHeader."Posting Date");
+        FreightEntry.Validate(Quantity, ShippedQuantity);
+        FreightEntry.Validate("No. of Pallets", this.CalculateNoOfPallets(ShippedQuantity, FreightSetup."Units per Pallet"));
+        FreightEntry.Validate("Rate per Pallet (LCY)", FreightSetup."Rate per Pallet (LCY)");
+        FreightEntry.Validate("Amount (LCY)", FreightEntry."No. of Pallets" * FreightSetup."Rate per Pallet (LCY)");
         FreightEntry.Insert(true);
     end;
 

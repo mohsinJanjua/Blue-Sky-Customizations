@@ -57,8 +57,8 @@ codeunit 76505 "BSC Carrier Status Process"
             exit;
 
         CarrierStatusStaging.Get(EntryNo);
-        CarrierStatusStaging."Processing Status" := CarrierStatusStaging."Processing Status"::Error;
-        CarrierStatusStaging."Error Message" := CopyStr(GetLastErrorText(), 1, MaxStrLen(CarrierStatusStaging."Error Message"));
+        CarrierStatusStaging.Validate("Processing Status", CarrierStatusStaging."Processing Status"::Error);
+        CarrierStatusStaging.Validate("Error Message", CopyStr(GetLastErrorText(), 1, MaxStrLen(CarrierStatusStaging."Error Message")));
         CarrierStatusStaging.Modify(true);
     end;
 }

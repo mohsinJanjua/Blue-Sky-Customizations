@@ -44,12 +44,12 @@ pageextension 76500 "BSC Freight Entries Ext" extends "BSC Freight Entries"
                     CarrierBooking: Codeunit "BSC Carrier Booking";
                 begin
                     if CarrierBooking.BookFreightEntry(Rec) then begin
-                        Message(this.BookedMsg, Rec."BSC Carrier Reference");
+                        Message(BookedMsg, Rec."BSC Carrier Reference");
                         exit;
                     end;
                     // Keep the integration log entries written during the failed call; the error below would roll them back.
                     Commit();
-                    Error(this.BookingFailedErr, Rec."Entry No.");
+                    Error(BookingFailedErr, Rec."Entry No.");
                 end;
             }
         }
