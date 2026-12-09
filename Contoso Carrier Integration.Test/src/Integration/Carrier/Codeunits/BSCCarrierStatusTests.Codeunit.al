@@ -7,7 +7,6 @@ using System.TestLibraries.Utilities;
 codeunit 77502 "BSC Carrier Status Tests"
 {
     Subtype = Test;
-    TestIsolation = Codeunit;
     TestPermissions = Restrictive;
 
     var

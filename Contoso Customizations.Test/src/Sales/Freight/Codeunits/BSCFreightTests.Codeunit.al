@@ -9,7 +9,6 @@ using System.TestLibraries.Utilities;
 codeunit 76000 "BSC Freight Tests"
 {
     Subtype = Test;
-    TestIsolation = Codeunit;
     TestPermissions = Restrictive;
 
     var

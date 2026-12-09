@@ -8,7 +8,6 @@ using System.TestLibraries.Utilities;
 codeunit 77500 "BSC Carrier Booking Tests"
 {
     Subtype = Test;
-    TestIsolation = Codeunit;
     TestPermissions = Restrictive;
 
     var

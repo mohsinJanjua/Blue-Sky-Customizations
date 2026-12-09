@@ -14,6 +14,7 @@ codeunit 76501 "BSC Carrier Http"
 
     var
         RestClient: Codeunit "Rest Client";
+        DefaultHttpClientHandler: Codeunit "Http Client Handler";
         CustomHttpClientHandler: Interface "Http Client Handler";
         HasCustomHandler: Boolean;
         IsInitialized: Boolean;
@@ -60,6 +61,7 @@ codeunit 76501 "BSC Carrier Http"
         RequestJson.WriteTo(RequestText);
         this.InitLogTemplate(LogTemplate, Method, Url);
         RetryDelay := CarrierSetup."Retry Delay (ms)";
+        Attempt := 0;
 
         repeat
             if Attempt > 0 then begin
@@ -79,10 +81,10 @@ codeunit 76501 "BSC Carrier Http"
     begin
         if this.IsInitialized then
             exit;
-        if this.HasCustomHandler then
-            this.RestClient.Initialize(this.CustomHttpClientHandler)
-        else
-            this.RestClient.Initialize();
+        // Always pass a handler: the System App default in production, a mock in tests.
+        if not this.HasCustomHandler then
+            this.CustomHttpClientHandler := this.DefaultHttpClientHandler;
+        this.RestClient.Initialize(this.CustomHttpClientHandler);
         if CarrierSetup.HasApiKey() then
             this.RestClient.SetDefaultRequestHeader(this.ApiKeyHeaderTok, CarrierSetup.GetApiKey());
         this.IsInitialized := true;
@@ -121,7 +123,7 @@ codeunit 76501 "BSC Carrier Http"
         IntegrationLogEntry.Validate(Success, HttpResponseMessage.GetIsSuccessStatusCode());
         IntegrationLogEntry.Validate("Retry Count", Attempt);
         if not IntegrationLogEntry.Success then
-            IntegrationLogEntry.Validate("Error Message", CopyStr(HttpResponseMessage.GetException().Message, 1, MaxStrLen(IntegrationLogEntry."Error Message")));
+            IntegrationLogEntry.Validate("Error Message", CopyStr(HttpResponseMessage.GetException().Message(), 1, MaxStrLen(IntegrationLogEntry."Error Message")));
         IntegrationLogMgt.InsertLogEntry(IntegrationLogEntry, RequestText, ResponseText);
     end;
 }

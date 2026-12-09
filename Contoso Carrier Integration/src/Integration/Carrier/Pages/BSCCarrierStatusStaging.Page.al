@@ -80,8 +80,8 @@ page 76503 "BSC Carrier Status Staging"
                 begin
                     CurrPage.SetSelectionFilter(CarrierStatusStaging);
                     CarrierStatusStaging.SetRange("Processing Status", CarrierStatusStaging."Processing Status"::Error);
-                    CarrierStatusStaging.ModifyAll("Error Message", '');
-                    CarrierStatusStaging.ModifyAll("Processing Status", CarrierStatusStaging."Processing Status"::Received);
+                    CarrierStatusStaging.ModifyAll("Error Message", '', true);
+                    CarrierStatusStaging.ModifyAll("Processing Status", CarrierStatusStaging."Processing Status"::Received, true);
                     CurrPage.Update(false);
                 end;
             }
