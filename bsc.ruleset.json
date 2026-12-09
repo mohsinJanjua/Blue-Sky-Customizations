@@ -1,0 +1,12 @@
+{
+  "name": "BSC Ruleset",
+  "description": "Blue Sky Consulting shared ruleset for CodeCop, UICop, PerTenantExtensionCop and ALCops. Every change to a rule's severity needs a justification and the tech lead's approval.",
+  "includedRuleSets": [],
+  "rules": [
+    {
+      "id": "PTE0012",
+      "action": "None",
+      "justification": "BSC handbook (Dependencies): internalsVisibleTo is used only for the matching .Test app, as a test seam, not as a security boundary."
+    }
+  ]
+}

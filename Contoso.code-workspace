@@ -1,0 +1,40 @@
+{
+    "folders": [
+        {
+            "path": "Contoso Customizations"
+        },
+        {
+            "path": "Contoso Customizations.Test"
+        },
+        {
+            "path": "Contoso Carrier Integration"
+        },
+        {
+            "path": "Contoso Carrier Integration.Test"
+        },
+        {
+            "name": "Repository",
+            "path": "."
+        }
+    ],
+    "settings": {
+        "al.enableCodeAnalysis": true,
+        "al.codeAnalyzers": [
+            "${CodeCop}",
+            "${UICop}",
+            "${PerTenantExtensionCop}"
+        ],
+        "al.ruleSetPath": "../bsc.ruleset.json",
+        "al.compilationOptions": {
+            "generateReportLayout": false
+        },
+        "editor.formatOnSave": true,
+        "[al]": {
+            "editor.defaultFormatter": "ms-dynamics-smb.al"
+        },
+        "files.exclude": {
+            "**/.alpackages": true,
+            "**/.snapshots": true
+        }
+    }
+}

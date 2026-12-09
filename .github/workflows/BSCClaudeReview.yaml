@@ -1,0 +1,156 @@
+# BSC custom workflow (not an AL-Go system file): "Update AL-Go System Files" leaves it untouched.
+# Reviews every pull request to main with Claude Code (headless) using the BSC plugin and BSC's pinned BCQuality fork.
+# Posts the findings as one PR comment and fails when there is a blocker or major finding.
+name: BSC Claude Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: Pull request number to review
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: bsc-claude-review-${{ github.event.pull_request.number || inputs.pr }}
+  cancel-in-progress: true
+
+env:
+  # BCQuality is pinned and updated monthly by the tech lead (handbook: BCQuality).
+  BCQUALITY_REPO: mohsinJanjua/BCQuality
+  BCQUALITY_REF: d81fda2203ad72989688cccac01a22471639a6e7
+  BSC_PLUGINS_REPO: mohsinJanjua/bsc-claude-plugins
+  BSC_PLUGINS_REF: cb5fa924be9e74866cec437bad67e2c70827fc66 # bsc-al 0.1.0; tag bsc-al--v0.1.0 when released
+  CLAUDE_MODEL: ${{ vars.BSC_REVIEW_MODEL || 'opus' }}
+
+jobs:
+  review:
+    name: Claude review (BCQuality + BSC rules)
+    # Secrets aren't available to pull requests from forks; only review branches of this repo.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Resolve pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+        run: |
+          gh api "repos/${{ github.repository }}/pulls/${PR_NUMBER}" > pr.json
+          echo "number=${PR_NUMBER}" >> "$GITHUB_OUTPUT"
+          echo "base=$(jq -r .base.sha pr.json)" >> "$GITHUB_OUTPUT"
+          echo "head=$(jq -r .head.sha pr.json)" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the pull request
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.pr.outputs.head }}
+          fetch-depth: 0
+          path: repo
+
+      - name: Check out BSC BCQuality fork (pinned)
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.BCQUALITY_REPO }}
+          ref: ${{ env.BCQUALITY_REF }}
+          path: .review/bcquality
+
+      - name: Check out BSC Claude plugins
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ env.BSC_PLUGINS_REPO }}
+          ref: ${{ env.BSC_PLUGINS_REF }}
+          # Fine-grained token with read access to the private plugin repo only.
+          token: ${{ secrets.BSC_PLUGINS_TOKEN }}
+          path: .review/bsc-claude-plugins
+
+      - name: Build BCQuality knowledge index
+        # BCQuality's Entry reads this index; building it here means Claude needs no PowerShell access.
+        shell: pwsh
+        run: ./.review/bcquality/tools/Build-KnowledgeIndex.ps1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Run Claude review
+        working-directory: repo
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BASE_SHA: ${{ steps.pr.outputs.base }}
+          HEAD_SHA: ${{ steps.pr.outputs.head }}
+        run: |
+          set -euo pipefail
+          SCHEMA="$(cat ../.review/bsc-claude-plugins/plugins/bsc-al/review/findings.schema.json)"
+          PROMPT="Run the bsc-al:bsc-pr-review skill on this pull request. The change is git diff ${BASE_SHA}...${HEAD_SHA}. \
+          Review only lines the pull request adds or changes. Return the findings in the required JSON format."
+          # Project settings are not loaded (no marketplace clone, no project MCP servers); the plugins come from --plugin-dir.
+          claude -p "$PROMPT" \
+            --model "$CLAUDE_MODEL" \
+            --plugin-dir ../.review/bcquality \
+            --plugin-dir ../.review/bsc-claude-plugins/plugins/bsc-al \
+            --setting-sources user \
+            --strict-mcp-config \
+            --permission-mode dontAsk \
+            --allowedTools "Read,Glob,Grep,Skill,Agent,Bash(git diff:*),Bash(git log:*),Bash(git show:*)" \
+            --disallowedTools "Edit,Write,NotebookEdit,WebFetch,WebSearch" \
+            --max-turns 80 \
+            --no-session-persistence \
+            --output-format json \
+            --json-schema "$SCHEMA" > ../claude-output.json
+          jq '.structured_output' ../claude-output.json > ../review.json
+          jq -e '.findings | type == "array"' ../review.json > /dev/null
+
+      - name: Post review comment
+        if: always() && hashFiles('review.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ steps.pr.outputs.number }}
+        run: |
+          set -euo pipefail
+          MARKER='<!-- bsc-claude-review -->'
+          {
+            echo "$MARKER"
+            echo "## BSC Claude review"
+            echo
+            jq -r '.summary // "No summary."' review.json
+            echo
+            COUNT=$(jq '.findings | length' review.json)
+            if [ "$COUNT" -eq 0 ]; then
+              echo "No findings."
+            else
+              echo "| Severity | File | Line | Rule | Finding |"
+              echo "| --- | --- | --- | --- | --- |"
+              jq -r '.findings | sort_by({"blocker":0,"major":1,"minor":2,"info":3}[.severity]) | .[] |
+                "| \(.severity) | `\(.file)` | \(.line // "") | \(.rule) | \(.message | gsub("\\|"; "\\\\|") | gsub("\n"; " ")) |"' review.json
+            fi
+            echo
+            echo "_Blocker and major findings must be fixed or answered in the PR. Minor and info findings are advisory. Model: ${CLAUDE_MODEL}; BCQuality ${BCQUALITY_REF:0:7}._"
+          } > comment.md
+          EXISTING=$(gh api "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" --paginate \
+            --jq "[.[] | select(.body | startswith(\"$MARKER\"))][0].id // empty")
+          if [ -n "$EXISTING" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/${EXISTING}" -F body=@comment.md > /dev/null
+          else
+            gh api "repos/${{ github.repository }}/issues/${PR_NUMBER}/comments" -F body=@comment.md > /dev/null
+          fi
+
+      - name: Fail on blocker or major findings
+        run: |
+          BLOCKING=$(jq '[.findings[] | select(.severity == "blocker" or .severity == "major")] | length' review.json)
+          echo "Blocker/major findings: $BLOCKING"
+          if [ "$BLOCKING" -gt 0 ]; then
+            echo "::error::Claude review found $BLOCKING blocker or major finding(s). Fix them or answer each one in the PR."
+            exit 1
+          fi

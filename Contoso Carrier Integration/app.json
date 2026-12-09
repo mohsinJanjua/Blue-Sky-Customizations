@@ -1,0 +1,47 @@
+{
+  "id": "63404c77-48fd-434b-a219-8e1d46af82dd",
+  "name": "Contoso Carrier Integration",
+  "publisher": "Blue Sky Consulting",
+  "version": "1.0.0.0",
+  "brief": "Books Contoso freight with the carrier and receives shipment status updates.",
+  "description": "Sends freight entries to the carrier's booking API and receives carrier status updates through a staging API, processed by a job queue entry. Every call is recorded in an integration log with a retention policy.",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [
+    {
+      "id": "e0bbb438-4774-4635-8274-a6a80ff8141e",
+      "name": "Contoso Customizations",
+      "publisher": "Blue Sky Consulting",
+      "version": "1.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "29.0.0.0",
+  "application": "29.1.0.0",
+  "idRanges": [
+    {
+      "from": 76500,
+      "to": 77499
+    }
+  ],
+  "internalsVisibleTo": [
+    {
+      "id": "ec6e8aaa-8bf2-4081-aaf6-f1f9e7cc71ac",
+      "name": "Contoso Carrier Integration.Test",
+      "publisher": "Blue Sky Consulting"
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "18.0",
+  "target": "Cloud",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

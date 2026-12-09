@@ -1,0 +1,40 @@
+{
+  "id": "e0bbb438-4774-4635-8274-a6a80ff8141e",
+  "name": "Contoso Customizations",
+  "publisher": "Blue Sky Consulting",
+  "version": "1.0.0.0",
+  "brief": "Contoso customizations: pallet-based freight for EU customers.",
+  "description": "Calculates pallet-based freight when shipments are posted for Contoso's EU customers and records one freight entry per posted shipment.",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "29.0.0.0",
+  "application": "29.1.0.0",
+  "idRanges": [
+    {
+      "from": 75000,
+      "to": 75999
+    }
+  ],
+  "internalsVisibleTo": [
+    {
+      "id": "8a749974-c9a9-478b-8e8a-6939655df000",
+      "name": "Contoso Customizations.Test",
+      "publisher": "Blue Sky Consulting"
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "18.0",
+  "target": "Cloud",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

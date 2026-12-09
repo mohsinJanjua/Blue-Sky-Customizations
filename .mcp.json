@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "al": {
+      "type": "stdio",
+      "command": "altool",
+      "args": [
+        "launchmcpserver",
+        "Contoso Customizations",
+        "Contoso Customizations.Test",
+        "Contoso Carrier Integration",
+        "Contoso Carrier Integration.Test",
+        "--transport",
+        "stdio"
+      ]
+    },
+    "ado": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@azure-devops/mcp",
+        "${BSC_ADO_ORG}",
+        "--authentication",
+        "azcli",
+        "-d",
+        "core",
+        "work",
+        "work-items"
+      ],
+      "env": {
+        "ado_mcp_project": "${BSC_ADO_PROJECT}"
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "error": "BadRequest",
+  "message": "pallets must be greater than 0."
+}

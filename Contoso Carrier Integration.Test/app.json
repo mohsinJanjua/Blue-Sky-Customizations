@@ -1,0 +1,67 @@
+{
+  "id": "ec6e8aaa-8bf2-4081-aaf6-f1f9e7cc71ac",
+  "name": "Contoso Carrier Integration.Test",
+  "publisher": "Blue Sky Consulting",
+  "version": "1.0.0.0",
+  "brief": "Tests for Contoso Carrier Integration.",
+  "description": "Automated ATDD tests for carrier booking, retries, log masking and status processing. HTTP is mocked; no test calls a live endpoint.",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [
+    {
+      "id": "63404c77-48fd-434b-a219-8e1d46af82dd",
+      "name": "Contoso Carrier Integration",
+      "publisher": "Blue Sky Consulting",
+      "version": "1.0.0.0"
+    },
+    {
+      "id": "e0bbb438-4774-4635-8274-a6a80ff8141e",
+      "name": "Contoso Customizations",
+      "publisher": "Blue Sky Consulting",
+      "version": "1.0.0.0"
+    },
+    {
+      "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
+      "name": "Library Assert",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    },
+    {
+      "id": "e7320ebb-08b3-4406-b1ec-b4927d3e280b",
+      "name": "Any",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    },
+    {
+      "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
+      "name": "Tests-TestLibraries",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "29.0.0.0",
+  "application": "29.1.0.0",
+  "idRanges": [
+    {
+      "from": 77500,
+      "to": 78000
+    }
+  ],
+  "resourceFolders": [
+    "TestData"
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "18.0",
+  "target": "Cloud",
+  "features": [
+    "NoImplicitWith"
+  ]
+}

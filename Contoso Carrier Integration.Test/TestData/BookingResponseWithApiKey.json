@@ -1,0 +1,7 @@
+{
+  "bookingReference": "CR-1002",
+  "trackingNo": "TRK-0002",
+  "echo": {
+    "apiKey": "BSC-TEST-KEY-123"
+  }
+}

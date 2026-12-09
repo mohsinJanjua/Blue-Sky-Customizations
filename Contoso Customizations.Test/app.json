@@ -1,0 +1,58 @@
+{
+  "id": "8a749974-c9a9-478b-8e8a-6939655df000",
+  "name": "Contoso Customizations.Test",
+  "publisher": "Blue Sky Consulting",
+  "version": "1.0.0.0",
+  "brief": "Tests for Contoso Customizations.",
+  "description": "Automated ATDD tests for pallet-based freight in Contoso Customizations.",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [
+    {
+      "id": "e0bbb438-4774-4635-8274-a6a80ff8141e",
+      "name": "Contoso Customizations",
+      "publisher": "Blue Sky Consulting",
+      "version": "1.0.0.0"
+    },
+    {
+      "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14",
+      "name": "Library Assert",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    },
+    {
+      "id": "d852d5d2-a39d-4179-baeb-f99a19e32510",
+      "name": "Application Test Library",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    },
+    {
+      "id": "5d86850b-0d76-4eca-bd7b-951ad998e997",
+      "name": "Tests-TestLibraries",
+      "publisher": "Microsoft",
+      "version": "29.0.0.0"
+    }
+  ],
+  "screenshots": [],
+  "platform": "29.0.0.0",
+  "application": "29.1.0.0",
+  "idRanges": [
+    {
+      "from": 76000,
+      "to": 76499
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "18.0",
+  "target": "Cloud",
+  "features": [
+    "NoImplicitWith"
+  ]
+}
